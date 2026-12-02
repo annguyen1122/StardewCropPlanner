@@ -31,14 +31,14 @@ const db = mysql.createPool({
     queueLimit: 0
 });
 
-//feedback if the mysql connection is succcessful or not
-db.connect(function(err) {
-    if (err) {
-        console.log("Database connection failed:", err);
-        return;
-    }
-    console.log("Connected to MySQL database!");
-});
+// //feedback if the mysql connection is succcessful or not
+// db.connect(function(err) {
+//     if (err) {
+//         console.log("Database connection failed:", err);
+//         return;
+//     }
+//     console.log("Connected to MySQL database!");
+// });
 
 // check if a user is logged in
 function requireLogin(req, res, next) {
