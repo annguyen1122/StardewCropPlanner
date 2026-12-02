@@ -1,0 +1,264 @@
+/* Stardew Valley-inspired theme */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Courier New", monospace;
+    background-color: #d7e9b5;
+    background-image:
+        radial-gradient(#c2d99b 1px, transparent 1px);
+    background-size: 8px 8px;
+    color: #493522;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+}
+
+/* Navigation */
+
+nav {
+    background: #79502f;
+    border: 4px solid #4c321e;
+    outline: 3px solid #bd9258;
+    padding: 16px;
+    margin: 8px auto 30px;
+    max-width: 1200px;
+    box-shadow: 0 5px 0 #4c321e;
+}
+
+nav a {
+    color: #fff0bd;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+    display: inline-block;
+    padding: 5px;
+}
+
+nav a:hover {
+    color: #a9e27e;
+    text-decoration: underline;
+}
+
+/* Main calendar panel */
+
+main {
+    margin: 30px auto;
+}
+
+.calendar-section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 25px;
+    background: #f6e4b8;
+    border: 6px solid #96643b;
+    outline: 3px solid #57371f;
+    box-shadow: 0 8px 0 #57371f;
+}
+
+/* Season heading */
+
+#seasonTitle {
+    font-size: 34px;
+    color: #654322;
+    text-shadow: 2px 2px #e7c88b;
+    margin: 5px 0 20px;
+}
+
+.calendar-section label {
+    font-weight: bold;
+}
+
+#seasonSelect {
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 9px 15px;
+    margin: 10px;
+    color: #493522;
+    background: #fff0c9;
+    border: 3px solid #96643b;
+    cursor: pointer;
+}
+
+/* Weekday headings */
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+    margin-top: 20px;
+}
+
+.calendar-weekdays div {
+    background: #93623b;
+    color: #fff0bd;
+    padding: 12px 3px;
+    border: 2px solid #57371f;
+    font-weight: bold;
+}
+
+/* Calendar grid */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 7px;
+}
+
+.calendar-day {
+    min-height: 145px;
+    padding: 8px;
+    background: #fff2ce;
+    border: 3px solid #bd9258;
+    box-shadow: inset 0 0 0 2px #ead4a2;
+    text-align: left;
+    transition: background 0.15s;
+}
+
+.calendar-day:hover {
+    background: #fff9e9;
+    border-color: #7d9c50;
+}
+
+.day-number {
+    display: inline-block;
+    font-weight: bold;
+    font-size: 17px;
+    color: #fff5d5;
+    background: #79502f;
+    padding: 4px 9px;
+    border: 2px solid #4c321e;
+    margin-bottom: 8px;
+}
+
+.day-crops {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Crop labels */
+
+.calendar-crop {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #d6e8ae;
+    border: 2px solid #829b51;
+    padding: 5px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    color: #344d27;
+}
+
+.crop-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.crop-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.crop-info strong {
+    font-size: 12px;
+}
+
+.crop-info small {
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+/* Seasonal themes */
+
+body[data-season="Spring"] {
+    background-color: #d7e9b5;
+}
+
+body[data-season="Summer"] {
+    background-color: #f4df9b;
+}
+
+body[data-season="Fall"] {
+    background-color: #eac29a;
+}
+
+body[data-season="Winter"] {
+    background-color: #c5dce9;
+}
+
+body[data-season="Spring"] .calendar-section {
+    background-color: #f5e8d0;
+}
+
+body[data-season="Summer"] .calendar-section {
+    background-color: #f8e8b9;
+}
+
+body[data-season="Fall"] .calendar-section {
+    background-color: #f1d3ad;
+}
+
+body[data-season="Winter"] .calendar-section {
+    background-color: #e2edf2;
+}
+
+/* Buttons and links */
+
+button {
+    background: #78994e;
+    color: white;
+    border: 3px solid #486331;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5c793a;
+}
+
+main > p a {
+    color: #654322;
+    font-weight: bold;
+}
+
+/* Smaller screens */
+
+@media (max-width: 750px) {
+    body {
+        padding: 8px;
+    }
+
+    .calendar-section {
+        padding: 10px;
+    }
+
+    .calendar-grid,
+    .calendar-weekdays {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .calendar-day {
+        min-height: 115px;
+        padding: 5px;
+    }
+
+    nav a {
+        margin: 4px;
+    }
+
+    #seasonTitle {
+        font-size: 26px;
+    }
+}

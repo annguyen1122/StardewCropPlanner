@@ -1,0 +1,573 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Guide - Stardew Crop Planner</title>
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <style>
+        .crop-guide {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 25px;
+            background: #f6e4b8;
+            border: 5px solid #96643b;
+            outline: 3px solid #57371f;
+            box-shadow: 0 7px 0 #57371f;
+        }
+
+        .guide-title {
+            color: #654322;
+            font-size: 32px;
+            text-shadow: 2px 2px #e7c88b;
+        }
+
+        .guide-intro {
+            line-height: 1.6;
+        }
+
+        .season-heading {
+            margin-top: 35px;
+            padding: 12px;
+            background: #79502f;
+            color: #fff0bd;
+            border: 3px solid #4c321e;
+            text-align: left;
+        }
+
+        .crop-table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 25px;
+        }
+
+        .crop-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff2ce;
+            text-align: left;
+            min-width: 700px;
+        }
+
+        .crop-table th {
+            background: #93623b;
+            color: #fff0bd;
+            padding: 12px 8px;
+            border: 2px solid #57371f;
+        }
+
+        .crop-table td {
+            padding: 10px 8px;
+            border: 2px solid #bd9258;
+        }
+
+        .crop-table tr:nth-child(even) {
+            background: #f0dfb9;
+        }
+
+        .crop-table tr:hover {
+            background: #dce9bd;
+        }
+
+        .crop-name {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .crop-icon {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            image-rendering: pixelated;
+            vertical-align: middle;
+            margin-right: 7px;
+        }
+
+        .search-box {
+            width: min(100%, 400px);
+            padding: 12px;
+            border: 3px solid #96643b;
+            background: #fff2ce;
+            font-family: inherit;
+            font-size: 15px;
+            margin: 15px 0;
+        }
+
+        .season-note {
+            background: #e5d1a6;
+            padding: 12px;
+            border-left: 5px solid #96643b;
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #42672d;
+        }
+
+        .winter-message {
+            padding: 20px;
+            background: #e2edf2;
+            border: 3px solid #8aaabd;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 650px) {
+            .crop-guide {
+                padding: 12px;
+            }
+
+            .guide-title {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/crop-details.html">Crop Details</a>
+    <a href="/planner.html">My Planner</a>
+    <a href="/addcrop.html">Add Crops</a>
+    <a href="/manage.html">Manage Crops</a>
+    <span id="userStatus"></span>
+</nav>
+
+<script src="/js/script.js"></script>
+
+<main>
+    <section class="crop-guide">
+
+        <h1 class="guide-title">🌱 Stardew Valley Crop Guide 🌱</h1>
+
+        <p class="guide-intro">
+            Welcome to your crop reference guide!
+            Browse crops sold by Pierre's General Store,
+            compare seed costs and selling prices, and
+            plan your farm around the seasons.
+        </p>
+
+        <input
+            type="text"
+            id="cropSearch"
+            class="search-box"
+            placeholder="Search for a crop..."
+        >
+
+        <p>
+            <strong>Sorted by season, then seed price (lowest first).</strong>
+        </p>
+
+        <div id="cropSections"></div>
+
+        <div class="season-note">
+            <strong>Important information:</strong>
+            Prices shown are standard-quality crop selling
+            prices. Silver, gold, and iridium quality crops
+            sell for more. Growing times assume crops are
+            watered every day and do not include fertilizer
+            or farming profession bonuses.
+        </div>
+
+        <p>
+            <a href="/planner.html">Return to My Crop Calendar</a>
+        </p>
+
+    </section>
+</main>
+
+<script>
+    const crops = [
+        // SPRING
+        {
+            name: "Parsnip",
+            season: "Spring",
+            seed: 20,
+            sell: 35,
+            growth: 4,
+            regrow: 0,
+            notes: "Single harvest. A quick early-game crop."
+        },
+        {
+            name: "Tulip",
+            season: "Spring",
+            seed: 20,
+            sell: 30,
+            growth: 6,
+            regrow: 0,
+            notes: "Flower crop. Single harvest."
+        },
+        {
+            name: "Blue Jazz",
+            season: "Spring",
+            seed: 30,
+            sell: 50,
+            growth: 7,
+            regrow: 0,
+            notes: "Flower crop. Single harvest."
+        },
+        {
+            name: "Garlic",
+            season: "Spring",
+            seed: 40,
+            sell: 60,
+            growth: 4,
+            regrow: 0,
+            notes: "Available from Year 2. Single harvest."
+        },
+        {
+            name: "Rice Shoot",
+            season: "Spring",
+            seed: 40,
+            sell: 30,
+            growth: 8,
+            regrow: 0,
+            notes: "Available from Year 2. Grows faster near water. Harvest with a scythe."
+        },
+        {
+            name: "Potato",
+            season: "Spring",
+            seed: 50,
+            sell: 80,
+            growth: 6,
+            regrow: 0,
+            notes: "Single harvest. Has a chance to produce extra potatoes."
+        },
+        {
+            name: "Green Bean",
+            season: "Spring",
+            seed: 60,
+            sell: 40,
+            growth: 10,
+            regrow: 3,
+            notes: "Regrows every 3 days. Requires a trellis."
+        },
+        {
+            name: "Kale",
+            season: "Spring",
+            seed: 70,
+            sell: 110,
+            growth: 6,
+            regrow: 0,
+            notes: "Single harvest. Harvest with a scythe."
+        },
+        {
+            name: "Cauliflower",
+            season: "Spring",
+            seed: 80,
+            sell: 175,
+            growth: 12,
+            regrow: 0,
+            notes: "Single harvest. Can form a giant crop."
+        },
+
+        // SUMMER
+        {
+            name: "Wheat",
+            season: "Summer",
+            seed: 10,
+            sell: 25,
+            growth: 4,
+            regrow: 0,
+            notes: "Can also grow in Fall. Harvest with a scythe."
+        },
+        {
+            name: "Pepper",
+            season: "Summer",
+            seed: 40,
+            sell: 40,
+            growth: 5,
+            regrow: 3,
+            notes: "Regrows every 3 days."
+        },
+        {
+            name: "Tomato",
+            season: "Summer",
+            seed: 50,
+            sell: 60,
+            growth: 11,
+            regrow: 4,
+            notes: "Regrows every 4 days."
+        },
+        {
+            name: "Spangle",
+            season: "Summer",
+            seed: 50,
+            sell: 90,
+            growth: 8,
+            regrow: 0,
+            notes: "Flower crop. Single harvest."
+        },
+        {
+            name: "Hops",
+            season: "Summer",
+            seed: 60,
+            sell: 25,
+            growth: 11,
+            regrow: 1,
+            notes: "Regrows daily. Requires a trellis."
+        },
+        {
+            name: "Blueberry",
+            season: "Summer",
+            seed: 80,
+            sell: 50,
+            growth: 13,
+            regrow: 4,
+            notes: "Regrows every 4 days. Produces 3 berries per harvest."
+        },
+        {
+            name: "Melon",
+            season: "Summer",
+            seed: 80,
+            sell: 250,
+            growth: 12,
+            regrow: 0,
+            notes: "Single harvest. Can form a giant crop."
+        },
+        {
+            name: "Poppy",
+            season: "Summer",
+            seed: 100,
+            sell: 140,
+            growth: 7,
+            regrow: 0,
+            notes: "Flower crop. Single harvest."
+        },
+        {
+            name: "Red Cabbage",
+            season: "Summer",
+            seed: 100,
+            sell: 260,
+            growth: 9,
+            regrow: 0,
+            notes: "Available from Year 2. Single harvest."
+        },
+        {
+            name: "Corn",
+            season: "Summer",
+            seed: 150,
+            sell: 50,
+            growth: 14,
+            regrow: 4,
+            notes: "Grows in Summer and Fall. Regrows every 4 days."
+        },
+        {
+            name: "Sunflower",
+            season: "Summer",
+            seed: 200,
+            sell: 80,
+            growth: 8,
+            regrow: 0,
+            notes: "Can also grow in Fall. May produce extra seeds."
+        },
+
+        // FALL
+        {
+            name: "Wheat",
+            season: "Fall",
+            seed: 10,
+            sell: 25,
+            growth: 4,
+            regrow: 0,
+            notes: "Can also grow in Summer. Harvest with a scythe."
+        },
+        {
+            name: "Eggplant",
+            season: "Fall",
+            seed: 20,
+            sell: 60,
+            growth: 5,
+            regrow: 5,
+            notes: "Regrows every 5 days."
+        },
+        {
+            name: "Artichoke",
+            season: "Fall",
+            seed: 30,
+            sell: 160,
+            growth: 8,
+            regrow: 0,
+            notes: "Available from Year 2. Single harvest."
+        },
+        {
+            name: "Bok Choy",
+            season: "Fall",
+            seed: 50,
+            sell: 80,
+            growth: 4,
+            regrow: 0,
+            notes: "Single harvest. Very fast-growing."
+        },
+        {
+            name: "Grape",
+            season: "Fall",
+            seed: 60,
+            sell: 80,
+            growth: 10,
+            regrow: 3,
+            notes: "Regrows every 3 days. Requires a trellis."
+        },
+        {
+            name: "Amaranth",
+            season: "Fall",
+            seed: 70,
+            sell: 150,
+            growth: 7,
+            regrow: 0,
+            notes: "Single harvest. Harvest with a scythe."
+        },
+        {
+            name: "Pumpkin",
+            season: "Fall",
+            seed: 100,
+            sell: 320,
+            growth: 13,
+            regrow: 0,
+            notes: "Single harvest. Can form a giant crop."
+        },
+        {
+            name: "Sunflower",
+            season: "Fall",
+            seed: 200,
+            sell: 80,
+            growth: 8,
+            regrow: 0,
+            notes: "May produce extra seeds."
+        },
+        {
+            name: "Fairy Rose",
+            season: "Fall",
+            seed: 200,
+            sell: 290,
+            growth: 12,
+            regrow: 0,
+            notes: "Flower crop. Single harvest."
+        },
+        {
+            name: "Cranberry",
+            season: "Fall",
+            seed: 240,
+            sell: 75,
+            growth: 7,
+            regrow: 5,
+            notes: "Regrows every 5 days. Produces 2 berries per harvest."
+        },
+        {
+            name: "Yam",
+            season: "Fall",
+            seed: 60,
+            sell: 160,
+            growth: 10,
+            regrow: 0,
+            notes: "Single harvest."
+        }
+    ];
+
+    const seasonOrder = ["Spring", "Summer", "Fall", "Winter"];
+
+    const seasonIcons = {
+        Spring: "🌸",
+        Summer: "☀️",
+        Fall: "🍂",
+        Winter: "❄️"
+    };
+
+    function escapeHTML(value) {
+        return String(value ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#39;");
+    }
+
+    function renderCrops(search = "") {
+        const container = document.getElementById("cropSections");
+        container.innerHTML = "";
+
+        seasonOrder.forEach(season => {
+            const seasonCrops = crops
+                .filter(crop =>
+                    crop.season === season &&
+                    crop.name.toLowerCase().includes(search.toLowerCase())
+                )
+                .sort((a, b) => a.seed - b.seed);
+
+            if (seasonCrops.length === 0) return;
+
+            let rows = "";
+
+            seasonCrops.forEach(crop => {
+                const imageName = crop.name.replaceAll(" ", "_");
+
+                const regrowText = crop.regrow > 0
+                    ? `Every ${crop.regrow} days`
+                    : "No regrowth";
+
+                rows += `
+                    <tr>
+                        <td class="crop-name">
+                            <img
+                                class="crop-icon"
+                                src="https://stardewvalleywiki.com/Special:FilePath/${encodeURIComponent(imageName)}.png"
+                                alt=""
+                                onerror="this.style.display='none'"
+                            >
+                            ${escapeHTML(crop.name)}
+                        </td>
+                        <td class="price">${crop.seed}g</td>
+                        <td class="price">${crop.sell}g</td>
+                        <td>${crop.growth} days</td>
+                        <td>${regrowText}</td>
+                        <td>${escapeHTML(crop.notes)}</td>
+                    </tr>
+                `;
+            });
+
+            const section = document.createElement("section");
+
+            section.innerHTML = `
+                <h2 class="season-heading">
+                    ${seasonIcons[season]} ${season} Crops
+                </h2>
+
+                <div class="crop-table-wrapper">
+                    <table class="crop-table">
+                        <thead>
+                            <tr>
+                                <th>Crop</th>
+                                <th>Seed Cost</th>
+                                <th>Sell Price</th>
+                                <th>Grow Time</th>
+                                <th>Regrowth</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </div>
+            `;
+
+            container.appendChild(section);
+        });
+
+        if (!container.children.length) {
+            container.innerHTML = "<p>No matching crops found.</p>";
+        }
+    }
+
+    document.getElementById("cropSearch").addEventListener("input", function() {
+        renderCrops(this.value);
+    });
+
+    renderCrops();
+</script>
+
+</body>
+</html>
+```

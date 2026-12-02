@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Crop Planner</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/crop-details.html">Crop Details</a>
+        <a href="/planner.html">My Planner</a>
+        <a href="/addcrop.html">Add Crops</a>
+        <a href="/manage.html">Manage Crops</a>
+        <span id="userStatus"></span>
+    </nav>
+    <script src="/js/script.js"></script>
+
+
+    <main>
+        <section class="calendar-section">
+            <h2 id="seasonTitle">Spring</h2>
+
+            <label for="seasonSelect">Choose season:</label>
+            <select id="seasonSelect">
+                <option value="Spring">Spring</option>
+                <option value="Summer">Summer</option>
+                <option value="Fall">Fall</option>
+                <option value="Winter">Winter</option>
+            </select>
+
+            <div class="calendar-weekdays">
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+                <div>Sun</div>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+        
+        <script>
+            let allCrops = [];
+
+            function escapeHTML(value) {
+                return String(value ?? "")
+                    .replaceAll("&", "&amp;")
+                    .replaceAll("<", "&lt;")
+                    .replaceAll(">", "&gt;")
+                    .replaceAll('"', "&quot;")
+                    .replaceAll("'", "&#39;");
+            }
+
+            async function loadCrops() {
+                try {
+                    const response = await fetch("/api/crops");
+
+                    if (!response.ok) {
+                        throw new Error("Could not retrieve crops.");
+                    }
+
+                    allCrops = await response.json();
+
+                    renderCalendar();
+                } catch (error) {
+                    console.error("Error loading crops:", error);
+                    document.getElementById("calendarGrid").textContent =
+                        "Could not load crops.";
+                }
+            }
+
+            function renderCalendar() {
+                const season = document.getElementById("seasonSelect").value;
+                const calendarGrid = document.getElementById("calendarGrid");
+
+                document.body.dataset.season = season;
+
+                document.getElementById("seasonTitle").textContent = season;
+
+                calendarGrid.innerHTML = "";
+
+                for (let day = 1; day <= 28; day++) {
+                    const dayCrops = allCrops.filter(crop =>
+                        crop.season === season &&
+                        Number(crop.season_day) === day
+                    );
+
+                    const cell = document.createElement("div");
+                    cell.className = "calendar-day";
+
+                    let cropHTML = "";
+//pull stuff from the stardew wiki for assets if it coincidentally matches. probably would be better to have like a dedicated dictionary of the photos but i'm low on time
+                    dayCrops.forEach(crop => {
+                        const cropImage =
+                            `https://stardewvalleywiki.com/Special:FilePath/${encodeURIComponent(crop.crop_name)}.png`;
+
+                        cropHTML += `
+                            <div class="calendar-crop">
+                                <img
+                                    class="crop-icon"
+                                    src="${cropImage}"
+                                    alt="${escapeHTML(crop.crop_name)}"
+                                    onerror="this.style.display='none'"
+                                >
+
+                                <div class="crop-info">
+                                    <strong>${escapeHTML(crop.crop_name)}</strong>
+                                    <small>Qty: ${escapeHTML(crop.quantity)}</small>
+                                    ${crop.notes
+                                        ? `<small>${escapeHTML(crop.notes)}</small>`
+                                        : ""}
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    cell.innerHTML = `
+                        <div class="day-number">${day}</div>
+                        <div class="day-crops">${cropHTML}</div>
+                    `;
+
+                    calendarGrid.appendChild(cell);
+                }
+            }
+
+            document.getElementById("seasonSelect")
+                .addEventListener("change", renderCalendar);
+
+            loadCrops();
+        </script>
+
+
+        <p>
+            <a href="/manage.html">Add or manage my crops</a>
+        </p>
+    </main>
+
+    <script src="/js/planner.js"></script>
+
+</body>
+</html>
