@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,7 +141,7 @@
 <main>
     <section class="crop-guide">
 
-        <h1 class="guide-title">🌱 Stardew Valley Crop Guide 🌱</h1>
+        <h1 class="guide-title">Stardew Valley Crop Guide</h1>
 
         <p class="guide-intro">
             Welcome to your crop reference guide!
@@ -164,14 +163,6 @@
 
         <div id="cropSections"></div>
 
-        <div class="season-note">
-            <strong>Important information:</strong>
-            Prices shown are standard-quality crop selling
-            prices. Silver, gold, and iridium quality crops
-            sell for more. Growing times assume crops are
-            watered every day and do not include fertilizer
-            or farming profession bonuses.
-        </div>
 
         <p>
             <a href="/planner.html">Return to My Crop Calendar</a>
@@ -470,12 +461,7 @@
 
     const seasonOrder = ["Spring", "Summer", "Fall", "Winter"];
 
-    const seasonIcons = {
-        Spring: "🌸",
-        Summer: "☀️",
-        Fall: "🍂",
-        Winter: "❄️"
-    };
+
 
     function escapeHTML(value) {
         return String(value ?? "")
@@ -533,7 +519,7 @@
 
             section.innerHTML = `
                 <h2 class="season-heading">
-                    ${seasonIcons[season]} ${season} Crops
+                    ${[season]} ${season} Crops
                 </h2>
 
                 <div class="crop-table-wrapper">
