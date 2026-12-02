@@ -8,22 +8,6 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 
-<script>
-    const params = new URLSearchParams(window.location.search);
-    const error = params.get("error");
-
-    const messages = {
-        missing: "Please fill in all required fields.",
-        taken: "That username is already taken. Try another one!",
-        server: "Something went wrong. Please try again later."
-    };
-
-    if (messages[error]) {
-        const errorBox = document.getElementById("errorMessage");
-        errorBox.textContent = messages[error];
-        errorBox.hidden = false;
-    }
-</script>
 
 <body>
 
@@ -67,6 +51,23 @@
 
         <p>Already have an account? <a href="/login.html">Login</a></p>
     </main>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get("error");
+
+    const messages = {
+        missing: "Please fill in all required fields.",
+        taken: "That username is already taken. Try another one!",
+        server: "Something went wrong. Please try again later."
+    };
+
+    if (messages[error]) {
+        const errorBox = document.getElementById("errorMessage");
+        errorBox.textContent = messages[error];
+        errorBox.hidden = false;
+    }
+</script>
 
 </body>
 </html>
