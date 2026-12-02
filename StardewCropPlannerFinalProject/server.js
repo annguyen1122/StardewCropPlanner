@@ -211,7 +211,8 @@ app.post("/register", function(req, res) {
     const password = req.body.password;
 
     if (!username || !email || !password) {
-        return res.status(400).send("All fields are required.");
+        //return res.status(400).send("All fields are required.");
+        return res.redirect("/register.html?error=missing");
     }
 
     // generate a random salt and hash the password
@@ -221,7 +222,8 @@ app.post("/register", function(req, res) {
 
         if (err) {
             console.log("Password hashing error:", err);
-            return res.status(500).send("Error creating account.");
+            // return res.status(500).send("Error creating account.");
+            return res.redirect("/register.html?error=server");
         }
 
         const hashedPassword = `${salt}:${derivedKey.toString("hex")}`;
@@ -233,7 +235,8 @@ app.post("/register", function(req, res) {
 
             if (err) {
                 console.log("Registration error:", err);
-                return res.status(400).send("Registration failed. Username or email may already exist.");
+                // return res.status(400).send("Registration failed. Username or email may already exist.");
+                return res.redirect("/register.html?error=taken");
             }
 
             console.log("User registered successfully!");
