@@ -254,30 +254,31 @@ app.post("/login", function(req, res) {
     const username = req.body.username;
     const password = req.body.password;
 
-    // Find the user in the database
+    if (!username || !password) {
+        return res.redirect("/login.html?error=missing");
+    }
     const sql = "SELECT * FROM users WHERE username = ?";
 
     db.query(sql, [username], function(err, results) {
 
         if (err) {
             console.log("Login database error:", err);
-            return res.send("An error occurred during login.");
+            return res.redirect("/login.html?error=server");
         }
 
-        // Check if the username exists
+
         if (results.length === 0) {
-            return res.send("Invalid username or password.");
+            return res.redirect("/login.html?error=invalid");
         }
 
         const user = results[0];
         const [salt, storedHash] = user.password.split(":");
 
-        // Hash the entered password with the stored salt
         crypt.scrypt(password, salt, 64, function(err, derivedKey) {
 
             if (err) {
                 console.log("Password comparison error:", err);
-                return res.send("An error occurred during login.");
+                return res.redirect("/login.html?error=server");
             }
 
             const match = crypt.timingSafeEqual(
@@ -286,7 +287,7 @@ app.post("/login", function(req, res) {
             );
 
             if (!match) {
-                return res.send("Invalid username or password.");
+                return res.redirect("/login.html?error=invalid");
             }
 
             // Save the user in the session
@@ -303,8 +304,6 @@ app.post("/login", function(req, res) {
     });
 
 });
-
-
 
 // CURRENT SESSION STUFF
 // Check whether the user is logged in

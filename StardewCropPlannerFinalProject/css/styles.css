@@ -262,3 +262,18 @@ main > p a {
         font-size: 26px;
     }
 }
+
+.error-message {
+    background-color: #f8d7da;
+    border: 3px solid #a94442;
+    color: #842029;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.error-message[hidden] {
+    display: none;
+}

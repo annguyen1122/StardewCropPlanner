@@ -22,7 +22,7 @@
 
     <main>
         <h1>Login</h1>
-
+        <div id="errorMessage" class="error-message" hidden></div>
         <form action="/login" method="POST">
 
             <label for="username">Username:</label>
@@ -41,6 +41,24 @@
 
         <p>Don't have an account? <a href="/register.html">Register</a></p>
     </main>
+
+    <!-- error feedback script stuff-->
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get("error");
+
+    const messages = {
+        invalid: "Incorrect username or password. Please try again!",
+        missing: "Please enter both your username and password.",
+        server: "Something went wrong. Please try again later."
+    };
+
+    if (messages[error]) {
+        const errorBox = document.getElementById("errorMessage");
+        errorBox.textContent = messages[error];
+        errorBox.hidden = false;
+    }
+    </script>
 
 </body>
 </html>
