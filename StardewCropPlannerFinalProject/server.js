@@ -62,6 +62,10 @@ app.get("/manage.html", requireLogin, function(req, res) {
     res.sendFile(path.join(__dirname, "pages", "manage.html"));
 });
 
+app.get("/addcrop.html", requireLogin, function(req, res) {
+    res.sendFile(path.join(__dirname, "pages", "addcrop.html"));
+});
+
 
 // the READ part of CRUD
 //for the crops read data stuff
